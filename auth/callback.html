@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đang mở BikeCare...</title>
+    <style>
+      body {
+        font-family: -apple-system, system-ui;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+        color: white;
+        text-align: center;
+        padding: 20px;
+      }
+      .spinner {
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top: 4px solid white;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 20px;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <div class="spinner"></div>
+      <h1>🚴 Đang mở BikeCare...</h1>
+      <p>Vui lòng đợi...</p>
+    </div>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const hash = new URLSearchParams(window.location.hash.substring(1));
+      const all = new URLSearchParams();
+      for (const [k, v] of params) all.append(k, v);
+      for (const [k, v] of hash) all.append(k, v);
+
+      const deepLink = "bikecare://update-password?" + all.toString();
+      console.log("Deep link:", deepLink);
+
+      setTimeout(() => {
+        window.location.href = deepLink;
+      }, 1000);
+    </script>
+  </body>
+</html>
